@@ -1,0 +1,32 @@
+<h2 id="new-book">Nuevo libro</h2>
+<form
+  class="book-form"
+  [formGroup]="form"
+  (ngSubmit)="save()"
+  aria-labelledby="new-book"
+  novalidate
+>
+  <div class="book-field">
+    <label for="titulo">Título</label>
+    <input
+      pInputText
+      id="titulo"
+      name="titulo"
+      required
+      maxlength="80"
+      formControlName="titulo"
+      [readOnly]="saving()"
+      [invalid]="titulo.touched && titulo.invalid"
+      aria-describedby="title-hint"
+    />
+    <small id="title-hint" [class.error]="titulo.touched && titulo.invalid">
+      @if (titulo.touched && titulo.invalid) {
+        Escribe un título de 1 a 80 caracteres.
+      } @else {
+        Hasta 80 caracteres.
+      }
+    </small>
+  </div>
+  <p-button type="submit" label="Guardar libro" [loading]="saving()" [disabled]="listLoading()" />
+</form>
+<div role="status" [class.error]="saveFailed()">{{ feedback() }}</div>

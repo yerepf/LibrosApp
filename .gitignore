@@ -42,3 +42,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Local PrimeUI license
+/src/app/primeui-license.local.ts

@@ -1,59 +1,26 @@
 # LibrosApp
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Angular frontend for the Libros ASP.NET Core API. The PrimeNG table lists books, and the separate form creates a book and refreshes the list.
 
-## Development server
+## Run locally
 
-To start a local development server, run:
+Start the API with its HTTP profile:
 
-```bash
-ng serve
+```powershell
+dotnet run --project "C:\Users\yerem\interview\Libros\WebApi\WebApi.csproj" --launch-profile http
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Run the frontend from the LibrosApp directory:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```powershell
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open http://localhost:4200. The Angular development server proxies `/api/**` to `http://localhost:5086`. For deployment, route `/api/**` on the frontend origin to the API.
 
-```bash
-ng generate --help
-```
+`LibrosService` uses Angular `HttpClient` for `GET /api/libros` and `POST /api/libros`.
 
-## Building
+## Local PrimeUI license
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Create `src/app/primeui-license.local.ts` and export your key as `primeUiLicense`. Git ignores this file. Angular uses it when present and falls back to an undefined license in a fresh checkout.

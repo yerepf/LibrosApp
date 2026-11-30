@@ -1,3 +1,54 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+:root {
+  font-family: system-ui, sans-serif;
+  color: #20392d;
+  background: #f7f8f4;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.book-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: start;
+}
+
+.book-field {
+  flex: 1 1 16rem;
+  min-width: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.book-field label {
+  font-weight: 600;
+}
+
+.book-form p-button {
+  margin-top: 1.85rem;
+}
+
+.book-field small {
+  color: #496052;
+}
+
+.error,
+.book-field .error {
+  color: #9e2828;
+}
+
+app-libro-form [role='status']:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 32rem) {
+  .book-form p-button {
+    margin-top: 0;
+  }
+}
